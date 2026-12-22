@@ -1,8 +1,8 @@
-# 🎄 圣诞夜惊喜 · 3D 粒子圣诞树
+# 🎄 伪装背单词打卡页 · 3D 粒子圣诞树表白 · DIY 装扮 · 养成小游戏
 
-> 一个藏在背单词页面后面的圣诞惊喜。
+> 表面是 WordFlow 背单词打卡，背完 12 个单词才解锁真正的圣诞惊喜：72,000 粒子 3D 圣诞树 + 树体 DIY 装扮 + 礼盒情话表白 + 7 款小游戏 + 萌宠养成终章，手机 / 平板 / 电脑全适配。
 
-打开先看到 **WordFlow 每日词汇**学习页；把 12 个单词全部标记为「已掌握」（熟识）后，会出现特别词条「Merry Christmas」，轻点卡片拆开礼物，就会解锁整片星夜 —— 一棵由 **72,000 个粒子**组成的 3D 圣诞树，后面还藏着五幕惊喜、6 个礼盒、7 款小游戏、7 种魔法玩法和 12 个隐藏彩蛋。
+打开先看到 **WordFlow 每日词汇**学习页；把 12 个单词全部标记为「已掌握」（熟识）后，会出现特别词条「Merry Christmas」，轻点卡片拆开礼物，就会解锁整片星夜 —— 除了粒子圣诞树，还有五幕惊喜、6 个礼盒、7 款小游戏、7 种魔法玩法、12 个隐藏彩蛋、圣诞树 DIY 和冬夜小狗养成互动。
 
 🔗 **在线体验**：<https://yunyiyi713.github.io/christmas-tree-gift/>
 
@@ -163,29 +163,25 @@ python -m http.server 8080
 
 ## 📁 文件说明
 
-| 文件 / 目录 | 是干嘛的 | 是否必须 |
-| --- | --- | --- |
-| `index.html` | 圣诞惊喜主页面：HTML、CSS、JS、贴图全部内联，双击就能打开 | 必须 |
-| `README.md` | 项目说明、玩法、名字配置和 GitHub Pages 部署方法 | 说明文档 |
-| `LICENSE` | MIT 开源许可说明 | 保留 |
-| `.nojekyll` | 让 GitHub Pages 跳过 Jekyll，直接按纯静态页面发布 | GitHub Pages 需要 |
-| `screenshots/` | README 里展示的 11 张实机运行截图 | 展示用，不影响运行 |
-
-### screenshots/ 里的截图分别是什么
-
-| 文件 | 画面 |
-| --- | --- |
-| `01-disguise-study-page.png` | 打开的背单词伪装页 |
-| `02-opening-quiz.png` | 12 字点字暗号 |
-| `03-climax-name.png` | 粒子拼出名字 |
-| `04-particle-tree.png` | 3D 粒子圣诞树主图 |
-| `05-gift-ribbon.png` | 礼盒拆封互动 |
-| `06-gift-card.png` | 礼盒情话卡 |
-| `07-night-playground.png` | 星夜游乐场菜单 |
-| `08-magic-box.png` | 星夜魔法盒菜单 |
-| `10-bed-finale.png` | 冬夜小床终章 |
-| `11-mobile-disguise.png` | 手机端伪装页 |
-| `12-mobile-tree.png` | 手机端 3D 粒子圣诞树 |
+```
+christmas-tree-gift/
+├── index.html        ← 圣诞惊喜主页面：伪装背单词、3D 粒子圣诞树、礼盒和小游戏全在里面，双击就能玩，只发这一个也能用
+├── README.md         ← 仓库首页的说明文档：玩法介绍、改名字教程、部署方法，网页运行不需要它
+├── LICENSE           ← MIT 开源协议文本：说明代码可以被别人使用和修改，保留署名即可
+├── .nojekyll         ← GitHub Pages 用的空配置文件：让 Pages 直接原样托管文件
+└── screenshots/      ← README 里展示的 11 张实机截图，只用于预览效果，不影响页面运行
+    ├── 01-disguise-study-page.png   ← 打开先看到的背单词伪装页
+    ├── 02-opening-quiz.png          ← 12 字点字暗号
+    ├── 03-climax-name.png           ← 粒子拼出名字
+    ├── 04-particle-tree.png         ← 3D 粒子圣诞树主图
+    ├── 05-gift-ribbon.png           ← 礼盒拆封互动
+    ├── 06-gift-card.png             ← 礼盒情话卡
+    ├── 07-night-playground.png      ← 星夜游乐场菜单
+    ├── 08-magic-box.png             ← 星夜魔法盒菜单
+    ├── 10-bed-finale.png            ← 冬夜小床终章
+    ├── 11-mobile-disguise.png       ← 手机端伪装页
+    └── 12-mobile-tree.png           ← 手机端 3D 粒子圣诞树
+```
 
 ---
 
