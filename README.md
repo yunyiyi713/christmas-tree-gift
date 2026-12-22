@@ -161,30 +161,31 @@ python -m http.server 8080
 
 ---
 
-## 📁 仓库结构
+## 📁 文件说明
 
-```text
-christmas-tree-gift/
-├── index.html                # 单文件主程序（源码 + 样式 + 贴图全部内联）
-├── README.md                 # 使用说明
-├── LICENSE                   # MIT License
-├── .gitignore
-├── .nojekyll                 # 让 GitHub Pages 走纯静态托管
-└── screenshots/              # 实机截图
-    ├── 01-disguise-study-page.png
-    ├── 02-opening-quiz.png
-    ├── 03-climax-name.png
-    ├── 04-particle-tree.png
-    ├── 05-gift-ribbon.png
-    ├── 06-gift-card.png
-    ├── 07-night-playground.png
-    ├── 08-magic-box.png
-    ├── 09-fortune-draw.png
-    ├── 10-bed-finale.png
-    ├── 11-mobile-disguise.png
-    ├── 12-mobile-tree.png
-    └── 13-custom-name-demo.png
-```
+| 文件 / 目录 | 是干嘛的 | 是否必须 |
+| --- | --- | --- |
+| `index.html` | 圣诞惊喜主页面：HTML、CSS、JS、贴图全部内联，双击就能打开 | 必须 |
+| `README.md` | 项目说明、玩法、名字配置和 GitHub Pages 部署方法 | 说明文档 |
+| `LICENSE` | MIT 开源许可说明 | 保留 |
+| `.nojekyll` | 让 GitHub Pages 跳过 Jekyll，直接按纯静态页面发布 | GitHub Pages 需要 |
+| `screenshots/` | README 里展示的 11 张实机运行截图 | 展示用，不影响运行 |
+
+### screenshots/ 里的截图分别是什么
+
+| 文件 | 画面 |
+| --- | --- |
+| `01-disguise-study-page.png` | 打开的背单词伪装页 |
+| `02-opening-quiz.png` | 12 字点字暗号 |
+| `03-climax-name.png` | 粒子拼出名字 |
+| `04-particle-tree.png` | 3D 粒子圣诞树主图 |
+| `05-gift-ribbon.png` | 礼盒拆封互动 |
+| `06-gift-card.png` | 礼盒情话卡 |
+| `07-night-playground.png` | 星夜游乐场菜单 |
+| `08-magic-box.png` | 星夜魔法盒菜单 |
+| `10-bed-finale.png` | 冬夜小床终章 |
+| `11-mobile-disguise.png` | 手机端伪装页 |
+| `12-mobile-tree.png` | 手机端 3D 粒子圣诞树 |
 
 ---
 
