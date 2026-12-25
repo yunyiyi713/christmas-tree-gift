@@ -17224,6 +17224,8 @@
 
   function animateFrame() {
     const rawDt = clock.getDelta();                  // 两次渲染之间真实经过的时间（秒）
+    // 页面切到后台时跳过更新与渲染，降低 GPU/CPU 功耗
+    if (document.hidden) return;
     // 处于学习伪装页面时跳过 3D 场景更新与渲染，保持零功耗待机
     if (disguiseActive) return;
     const dt = Math.min(rawDt, 0.05);                // 手感动画用的：切后台回来时不要跳一大步

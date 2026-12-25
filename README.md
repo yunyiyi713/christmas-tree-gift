@@ -1,224 +1,108 @@
-# 🎄 假装在背单词，背完解锁 3D 表白圣诞树｜DIY 装扮 · 礼盒表白 · 养成小游戏
+# Christmas Tree Gift — 伪装背单词解锁的 3D 粒子圣诞树
 
-> 点开是正经的 WordFlow 背单词打卡页，把 12 个单词全部标记为「已掌握」后，卡片突然变成「Merry Christmas」——拆开礼物，72,000 粒子 3D 圣诞树在星夜里织出来，还能装扮圣诞树、拆 6 个表白礼盒、玩 7 款小游戏、养一只冬夜小狗。手机 / 平板 / 电脑全适配。
+[![CI](https://github.com/yunyiyi713/christmas-tree-gift/actions/workflows/ci.yml/badge.svg)](https://github.com/yunyiyi713/christmas-tree-gift/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2563eb)](https://yunyiyi713.github.io/christmas-tree-gift/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.160.0-black)](https://threejs.org/)
+[![Single File](https://img.shields.io/badge/delivery-single%20index.html-10b981)](./index.html)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b)](./LICENSE)
 
-🔗 **不想看代码？直接点开玩**：<https://yunyiyi713.github.io/christmas-tree-gift/>
+> **在线体验**：[https://yunyiyi713.github.io/christmas-tree-gift/](https://yunyiyi713.github.io/christmas-tree-gift/)
 
-![3D 粒子圣诞树](screenshots/04-particle-tree.png)
-
----
-
-## ✨ 页面里有什么
-
-- **背单词伪装页**：WordFlow 每日词汇界面，单词卡可翻面、可标记、可查词表、可记笔记，进度保存在浏览器本地
-- **3D 粒子圣诞树**：约 7.2 万个粒子组成，带泛光、旋转缩放、流星和成树动画
-- **五幕惊喜流程**：星种亮起 → 点字暗号 → 流星织树 → 拆礼盒 → 粒子绽放名字 → 冬夜小床终章
-- **星夜游乐场**：7 款小游戏（接住星愿、小狗接甜点、星空连线成心、星夜音游、抓娃娃机、情话翻牌、圣诞心意投递）
-- **星夜魔法盒**：7 种玩法（仙女棒画烟花、偏爱抽签机、许愿星、拍立得明信片、记忆星图、星空水晶琴、甜蜜小铺）
-- **12 个隐藏彩蛋**：树顶爱心、月亮、湖面、许愿密语、黄金盲盒等
-- **冬夜终章**：圣诞老人和垂耳小白狗，可喂零食、玩玩具、换装、互动
-- **圣诞树 DIY**：树顶饰品、挂球、配色、蝴蝶结、彩带、灯光氛围切换
-- **多端适配**：手机、平板、电脑都能直接打开玩，页面会自动适配屏幕尺寸与触控操作
+表面上是正经的 **WordFlow 背单词打卡页**；把 12 个单词全部标记为「已掌握」后，卡片突然变为「Merry Christmas」——拆开礼物，**72,000 粒子 3D 圣诞树**在星夜里织出，附带 6 个表白礼盒、7 款小游戏、7 种魔法玩法、12 个隐藏彩蛋与冬夜小狗终章。手机 / 平板 / 电脑全端适配。
 
 ---
 
-## 📷 实机截图
+## 核心创意与工程亮点
 
-| 画面 | 说明 |
-| --- | --- |
-| ![伪装学习页](screenshots/01-disguise-study-page.png) | 打开先看到的 WordFlow 背单词页面 |
-| ![点字暗号](screenshots/02-opening-quiz.png) | 第二幕：12 字点字暗号 |
-| ![粒子绽放名字](screenshots/03-climax-name.png) | 粒子拼出对方的名字与专属副标题 |
-| ![礼盒丝带](screenshots/05-gift-ribbon.png) | 树下礼盒拆封互动 |
-| ![礼盒情话卡](screenshots/06-gift-card.png) | 拆开礼盒后的情话卡 |
-| ![星夜游乐场](screenshots/07-night-playground.png) | 星夜游乐场菜单 |
-| ![星夜魔法盒](screenshots/08-magic-box.png) | 星夜魔法盒菜单 |
-| ![冬夜终章](screenshots/10-bed-finale.png) | 冬夜小床终章与小狗 |
-| ![手机端伪装页](screenshots/11-mobile-disguise.png) | 手机竖屏伪装页 |
-| ![手机端圣诞树](screenshots/12-mobile-tree.png) | 手机竖屏 3D 粒子圣诞树 |
+- **双层叙事状态机**：设计「伪装学习页 → 星种点亮 → 点字暗号 → 流星织树 → 礼盒表白 → 粒子绽名 → 冬夜终章」多阶段状态流转，并用 `localStorage` 持久化进度。
+- **7.2 万粒子 WebGL 渲染引擎**：基于 Three.js `EffectComposer` + `UnrealBloomPass` + `OutputPass`，支持多形态位置 / 颜色 / 大小插值变形、旋转缩放、流星与 DIY 装扮。
+- **零构建单文件交付**：全部 HTML / CSS / ES Module JS 与内联素材打包进单个 `index.html`，修改顶部 3 行 `window.CHRISTMAS_CONFIG` 即可自定义专属名字，双击即玩。
+- **零依赖实时音频合成**：使用 Web Audio API 现场合成背景音乐与交互音效，无外部音频文件依赖。
 
----
+## 性能优化实践
 
-## 📱 手机 / 平板 / 电脑适配
-
-- **响应式布局**：手机竖屏、平板横屏 / 竖屏、电脑宽屏都会自动调整排版
-- **触控操作**：手机和平板支持拖动旋转、双指缩放、轻点互动，浏览器直接打开即可，不用安装 App
-- **安全区适配**：适配刘海屏 / 灵动岛，按钮和底部内容不会被遮挡
-- **电脑端**：宽屏星河 + 鼠标拖拽旋转 / 滚轮缩放
+- **高分屏 DPR 封顶**：`renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))`，避免平板/Retina 屏过度渲染。
+- **按场景休眠 3D 管线**：在学习伪装页、全屏小游戏以及 `document.hidden`（切后台）期间直接跳过 3D 粒子计算与后期泛光渲染，降低 GPU/CPU 功耗。
+- **时间步长钳制与对象复用**：动画循环统一限制 `dt <= 0.05s` 防止切回前台物理跳变；循环内复用临时 `THREE.Vector3` 减少 GC 压力。
+- **DOM 写入节流**：通过 `mainHudDomCache` 仅在显隐状态变化时才操作 HUD DOM 类名。
 
 ---
 
-## 🚀 快速开始
+## 实机预览
 
-1. 下载或克隆本仓库
-2. 用记事本 / VS Code 打开 `index.html`
-3. 修改顶部 `CHRISTMAS_CONFIG` 里的名字（见下一节），保存
-4. 双击 `index.html`，用 Chrome / Edge / Safari 打开即可
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/01-disguise-study-page.png" alt="WordFlow 伪装背单词页" width="100%" /><br />
+      <sub>① 伪装层：WordFlow 每日词汇打卡页</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/04-particle-tree.png" alt="3D 粒子圣诞树" width="100%" /><br />
+      <sub>② 主场景：72,000 粒子 3D 圣诞树与泛光</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/03-climax-name.png" alt="粒子绽放名字" width="100%" /><br />
+      <sub>③ 高潮形态：粒子重组为专属名字</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/06-gift-card.png" alt="礼盒情话卡" width="100%" /><br />
+      <sub>④ 互动礼盒：拆封动效与情话卡片</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/07-night-playground.png" alt="星夜游乐场" width="100%" /><br />
+      <sub>⑤ 星夜游乐场：7 款内置小游戏</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/10-bed-finale.png" alt="冬夜小床终章" width="100%" /><br />
+      <sub>⑥ 冬夜终章：小狗陪伴与隐藏彩蛋</sub>
+    </td>
+  </tr>
+</table>
 
-> 首次打开需要联网：页面通过 jsDelivr CDN 加载 `three@0.160.0`（约 600 KB）。
-> 想完全离线使用，可以把 Three.js 相关文件下载到本地，再把 `index.html` 顶部的 importmap 地址改成相对路径。
+---
 
-也可以在当前目录起一个本地静态服务器：
+## 快速使用与自定义
+
+1. 打开 `index.html` 顶部（第 8–16 行）修改配置：
+
+```html
+<script>
+  window.CHRISTMAS_CONFIG = {
+    owner: '顾云舟',             // 送礼人（开场点字暗号自动拆字）
+    name: '小仙女',              // 收礼人（粒子绽名形态）
+    nameSub: '圣诞快乐，我的女孩' // 副标题
+  };
+</script>
+```
+
+2. 双击 `index.html` 或启动本地静态服务器预览：
 
 ```bash
 python -m http.server 8080
-# 然后访问 http://localhost:8080
+# 或运行仓库静态校验
+node scripts/check.mjs
 ```
 
----
-
-## ✏️ 改成你们的名字
-
-打开 `index.html`，文件最顶部（第 8~16 行）就是全部可自定义项：
-
-```html
-<!-- ==================== ✏️ 用户自定义配置（只改这里） ==================== -->
-<script>
-  window.CHRISTMAS_CONFIG = {
-    owner: '顾云舟',           // 送礼人名字：建议 3 个字且不要重复（开场点字暗号会自动取每个字）
-    name: '小仙女',            // 收礼人名字：建议 3 个字（粒子名字形态按 3 字排版最好看）
-    nameSub: '圣诞快乐，我的女孩' // 名字下方副标题
-  };
-</script>
-<!-- ==================================================================== -->
-```
-
-| 字段 | 含义 | 建议 |
-| --- | --- | --- |
-| `owner` | 送礼人名字（开场问题「你最爱的人是？」的答案） | 3 个字、三个字互不重复；改成 2 个字也能跑，但 3 个字居中排版最好看 |
-| `name` | 收礼人名字（粒子名字、情话卡、许愿提示等） | 建议 3 个字 |
-| `nameSub` | 名字形态下方的小字副标题 | 4~12 个字最佳，如「圣诞快乐，我的女孩」 |
-
-> 默认值「顾云舟 / 小仙女」是虚构占位名，不是任何真实用户信息；改成你们自己的名字即可。
-> 修改时请保持文件为 **UTF-8 编码**，并保留引号、逗号格式。
+3. **解锁方式**：把伪装页 12 个单词全部标记为「已掌握」→ 轻点「Merry Christmas」卡片。想重置进度，在控制台执行 `localStorage.clear()` 后刷新。
 
 ---
 
-## 🔓 解锁方式与重置进度
+## 仓库结构
 
-| 操作 | 效果 |
-| --- | --- |
-| 把 12 个单词全部标记为「已掌握」 | 进度达到 12/12，出现特别词条「Merry Christmas」 |
-| 轻点特别词条卡片 | 拆开礼物，解除伪装，进入星种 → 点字暗号 → 流星织树 |
-| 解锁后双击圣诞树空白处 | 圣诞树 ↔ 粒子名字 来回切换 |
-| 解锁后点击树下礼盒 | 拆礼盒 / 看情话卡；再轻点空白处返回圣诞树 |
-| 右上角「终章陪伴」 | 直接进入冬夜小床终章（隐藏彩蛋可慢慢找） |
-
-**想重新体验伪装页？**
-
-1. 用无痕 / 隐私窗口重新打开；
-2. 或打开浏览器开发者工具 Console，执行 `localStorage.clear()` 后刷新；
-3. 或在浏览器站点设置里清除该页面的本地存储。
-
-**想跳过伪装层？**
-
-在 `index.html` 中搜索 `<body class="in-disguise">`，去掉 `class="in-disguise"` 即可直接进入圣诞树。
-
----
-
-## 🎮 玩法一览
-
-### 五幕主线
-
-1. **星种**：解伪装后，夜空中央亮起一颗星种，轻触点亮
-2. **点字暗号**：从 12 个漂浮字中按顺序点出 `owner` 的名字
-3. **流星织树**：向下划动放飞流星，成树动画
-4. **拆礼盒**：点树下 6 个礼盒，触发丝带、雪霜、刮刮乐、泡泡、雪花擦除、画爱心等互动
-5. **粒子绽名 + 冬夜终章**：爱心充能满格，粒子拼出 `name` + `nameSub`，随后进入小床终章
-
-### 12 个隐藏彩蛋
-
-| # | 彩蛋 | 触发提示 |
-| --- | --- | --- |
-| 1 | 星座铭文 | 连点树顶发光爱心 5 下 |
-| 2 | 一笔比心 | 在星夜主画面划出一道大弧线，或开启爱心雨 |
-| 3 | 月亮圣诞袜 | 轻点夜空右上方的月亮 3 下 |
-| 4 | 湖面名字 | 在镜湖水面反复划动激起涟漪 |
-| 5 | 摇落星屑 | 连续轻拍或快划圣诞树身 |
-| 6 | 时光胶囊 | 打开树下全部 6 个圣诞礼盒 |
-| 7 | 专属密语 | 在许愿里写下「爱你」或 `owner` 的名字 |
-| 8 | 星光信封 | 完成任意 3 款星夜小游戏 |
-| 9 | 黄金盲盒 | 在抓娃娃机里抓中闪光黄金盲盒 |
-| 10 | 草莓爱心雨 | 终章里连续轻拍小狗脑袋 8 下 |
-| 11 | 心跳共振 | 终章里长按抱抱小狗一会儿 |
-| 12 | 隐藏情书 | 连续点击圣诞老人看完全部联动演出 |
-
-集齐 12 枚解锁「十二星辉终极誓约卡」与「十二星辉盛典天幕」。
-
----
-
-## 🌐 部署到 GitHub Pages
-
-本仓库已开启 GitHub Pages，在线地址：<https://yunyiyi713.github.io/christmas-tree-gift/>
-
-想部署到自己的 GitHub 账号：
-
-1. 新建一个仓库，把本目录文件推上去
-2. 打开仓库 `Settings → Pages`，Source 选 `Deploy from a branch`，Branch 选 `main / (root)`，保存
-3. 等 1~2 分钟，访问 `https://<你的用户名>.github.io/<仓库名>/`
-
----
-
-## 📁 文件说明
-
-```
+```text
 christmas-tree-gift/
-├── index.html        ← 圣诞惊喜主页面：伪装背单词、3D 粒子圣诞树、礼盒和小游戏全在里面，双击就能玩，只发这一个也能用
-├── README.md         ← 仓库首页的说明文档：玩法介绍、改名字教程、部署方法，网页运行不需要它
-├── LICENSE           ← MIT 开源协议文本：说明代码可以被别人使用和修改，保留署名即可
-├── .nojekyll         ← GitHub Pages 用的空配置文件：让 Pages 直接原样托管文件
-└── screenshots/      ← README 里展示的 11 张实机截图，只用于预览效果，不影响页面运行
-    ├── 01-disguise-study-page.png   ← 打开先看到的背单词伪装页
-    ├── 02-opening-quiz.png          ← 12 字点字暗号
-    ├── 03-climax-name.png           ← 粒子拼出名字
-    ├── 04-particle-tree.png         ← 3D 粒子圣诞树主图
-    ├── 05-gift-ribbon.png           ← 礼盒拆封互动
-    ├── 06-gift-card.png             ← 礼盒情话卡
-    ├── 07-night-playground.png      ← 星夜游乐场菜单
-    ├── 08-magic-box.png             ← 星夜魔法盒菜单
-    ├── 10-bed-finale.png            ← 冬夜小床终章
-    ├── 11-mobile-disguise.png       ← 手机端伪装页
-    └── 12-mobile-tree.png           ← 手机端 3D 粒子圣诞树
+├── index.html                  # 单文件主程序（Three.js 粒子引擎 + 全部玩法）
+├── scripts/check.mjs           # 零依赖静态校验脚本（配置 / 脚本语法 / 截图）
+├── .github/workflows/          # CI 校验与 GitHub Pages 自动部署
+├── screenshots/                # 实机预览截图
+├── LICENSE                     # MIT 开源协议
+└── README.md                   # 项目说明
 ```
 
----
+## License
 
-## ❓ 常见问题
-
-**Q1：不会写代码能用吗？**
-可以。用记事本打开 `index.html`，改顶部 3 行名字，保存后双击打开即可，其余不用动。
-
-**Q2：打开后一直是 WordFlow 背单词页面，圣诞树在哪？**
-这就是伪装层。把 12 个单词全部点成「已掌握」（熟识）后，会出现特别词条「Merry Christmas」，轻点卡片拆开礼物就能解锁。解锁过一次后，下次打开会直接进入圣诞树，进度存在本地。
-
-**Q3：为什么第一次打开要联网？**
-页面用 importmap 从 jsDelivr 加载 `three@0.160.0`。想离线使用，把 Three.js 相关文件保存到本地并改 importmap 地址即可。
-
-**Q4：改了名字，为什么有的地方没变？**
-确认修改的是 `index.html` 顶部 `CHRISTMAS_CONFIG` 里的值；`owner` 三个字不要重复；文件保存为 UTF-8；然后浏览器强刷（Ctrl + F5）。
-
-**Q5：进度怎么重置？**
-无痕窗口打开，或控制台执行 `localStorage.clear()` 后刷新。
-
-**Q6：支持哪些浏览器？**
-推荐 Chrome / Edge / Safari 新版本，需支持 WebGL2 与 ES Modules。老旧浏览器或关闭 WebGL 的设备无法显示 3D 场景。
-
----
-
-## 🛠 技术栈
-
-- **纯前端单文件**：HTML + CSS + 原生 ES Module JavaScript，无框架、无构建、无后端
-- **3D 渲染**：Three.js `0.160.0`（`EffectComposer` + `UnrealBloomPass` + `OutputPass`）
-- **粒子系统**：约 72,000 粒子的多形态位置 / 颜色 / 大小插值变形
-- **绘制**：Canvas 2D（礼盒卡片、终章小床、小狗、抽签 / 许愿 / 音游等小游戏）
-- **音频**：Web Audio API 实时合成 BGM 与音效（无外部音频文件）
-- **存储**：`localStorage`（解锁进度、礼盒、彩蛋、学习笔记、小狗预设）
-- **体积**：约 1 MB（单文件，含内联 WebP 贴图与全部逻辑）
-
-> 默认名字「顾云舟 / 小仙女」为虚构占位符；页面底部保留「内容由 AI 生成」说明。
-
----
-
-## 📄 License
-
-本项目使用 [MIT License](LICENSE)。第三方依赖 Three.js 遵循其 MIT 协议；内嵌贴图素材版权归原作者 / 生成工具所有。
+[MIT License](./LICENSE)。第三方依赖 Three.js 遵循其 MIT 协议。
